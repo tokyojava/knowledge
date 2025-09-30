@@ -1,22 +1,31 @@
 "use client"
 
+import { useActionState } from "react"
+import { createNote, NoteState } from "../actions"
+
 const categories = [
     "数学",
     "语文",
     "Javascript"
 ]
 
+const initialState: NoteState = {
+    validationErrors: {},
+    backendError: '',
+}
 export default function CreateNotePage() {
+    const [state, action] = useActionState(createNote, initialState);
+
     return (
         <div>
-            <form>
+            <form action={action}>
                 <div>
                     <div>
                         Category:
                     </div>
                     <select name="category">
                         {categories.map(c => (
-                            <option value={c}>{c}</option>
+                            <option key={c} value={c}>{c}</option>
                         ))}
                     </select>
                 </div>
@@ -26,12 +35,21 @@ export default function CreateNotePage() {
                     </div>
                     <textarea name="content" />
                 </div>
+                <div>
+                    <button>取消</button>
+                    <button type='submit'>提交</button>
+                </div>
             </form>
-            
-            <div>
-                <button>取消</button>
-                <button>提交</button>
-            </div>
+
+            {
+                state.validationErrors?.category && <div>Category error: {state.validationErrors.category.join(',')}</div>
+            }
+            {
+                state.validationErrors?.content && <div>Category error: {state.validationErrors.content.join(',')}</div>
+            }
+            {
+                state.backendError && <div>Backend error: {state.backendError}</div>
+            }
         </div>
     )
 }

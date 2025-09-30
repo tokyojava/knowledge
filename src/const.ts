@@ -1,2 +1,0 @@
-export const ADMIN_NAME = "admin";
-export const ADMIN_UUID = "92639e3d-6898-45957-8b024-ded4f3eeac44"
