@@ -1,5 +1,5 @@
 import { ADMIN_NAME, sql, USER_TABLE } from "@/db";
-import { serverSideError, serverSideLog } from "@/utils";
+import { serverSideError, serverSideLog } from "@/lib/utils";
 
 async function createUUIDExtension() {
     await sql`CREATE EXTENSION IF NOT EXISTS "uuid-ossp";`

@@ -1,7 +1,7 @@
 'use server';
 import { ADMIN_UUID, NOTE_TABLE, sql } from "@/db";
 import { CreateNoteSchema } from "@/types";
-import { serverSideError } from "@/utils";
+import { serverSideError } from "@/lib/utils";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
