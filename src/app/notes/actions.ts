@@ -13,8 +13,7 @@ export type NoteState = {
     backendError?: string;
 }
 
-
-export async function createNote(prevState: NoteState, formData: FormData) {
+export async function createNote(prevState: NoteState, formData: FormData): Promise<NoteState> {
     const validationResult = CreateNoteSchema.safeParse({
         category: formData.get("category"),
         content: formData.get("content"),
@@ -43,6 +42,9 @@ export async function createNote(prevState: NoteState, formData: FormData) {
         id = result[0]?.id;
 
         revalidatePath('/notes');
+        if (id !== -1) {
+            redirect(`/notes/${id}`);
+        }
         return {
             validationErrors: {},
         }
@@ -51,10 +53,6 @@ export async function createNote(prevState: NoteState, formData: FormData) {
         return {
             validationErrors: {},
             backendError: "Failed to create note due to internal error.",
-        }
-    } finally {
-        if (id !== -1) {
-            redirect(`/notes/${id}`);
         }
     }
 }

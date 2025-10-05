@@ -14,7 +14,7 @@ const initialState: NoteState = {
     backendError: '',
 }
 export default function CreateNotePage() {
-    const [state, action] = useActionState<NoteState>(createNote, initialState);
+    const [state, action] = useActionState(createNote, initialState);
 
     return (
         <div>

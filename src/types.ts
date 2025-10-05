@@ -1,10 +1,12 @@
 import z from 'zod';
 
-export type User = {
-    id: string;
-    name: string;
-    type: 'normal' | 'admin';
-}
+const UserSchema = z.object({
+    id: z.string(),
+    name: z.string().min(1, { message: "Name cannot be empty" }),
+    type: z.enum(['normal', 'admin']).default('normal'),
+});
+
+export type User = z.infer<typeof UserSchema>;
 
 const NoteSchema = z.object({
     id: z.string(),
@@ -17,3 +19,4 @@ const NoteSchema = z.object({
 
 export type Note = z.infer<typeof NoteSchema>;
 export const CreateNoteSchema = NoteSchema.omit({ id: true, author: true });
+export const CreateUserSchema = UserSchema.omit({ id: true });

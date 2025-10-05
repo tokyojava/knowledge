@@ -2,7 +2,7 @@ import { cookies } from 'next/headers'
 import { NextRequest, NextResponse } from "next/server";
 
 export async function middleware(req: NextRequest) {
-    console.log("!!! the url is " + req.nextUrl);
+    console.log("!!! the url is " + req.url);
     const path = req.nextUrl.pathname;
     if (path === '/') {
         const c = await cookies();
