@@ -1,6 +1,6 @@
 "use client"
 
-export default function CreateNotePage() {
+export default function NotesListPage() {
     return (
         <div>
             <div className="md:flex md:flex-row md:justify-between md:items-end mt-4">

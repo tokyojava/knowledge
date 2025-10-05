@@ -20,8 +20,6 @@ export async function createNote(prevState: NoteState, formData: FormData) {
         content: formData.get("content"),
     })
 
-    console.log(validationResult.data);
-
     if (!validationResult.success) {
         console.log("Validation errors:", validationResult.error.flatten().fieldErrors);
         return {
@@ -45,9 +43,13 @@ export async function createNote(prevState: NoteState, formData: FormData) {
         id = result[0]?.id;
 
         revalidatePath('/notes');
+        return {
+            validationErrors: {},
+        }
     } catch (e) {
         serverSideError(e);
         return {
+            validationErrors: {},
             backendError: "Failed to create note due to internal error.",
         }
     } finally {
