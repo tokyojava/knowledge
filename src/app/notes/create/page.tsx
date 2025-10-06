@@ -14,7 +14,7 @@ const initialState: NoteState = {
     backendError: '',
 }
 export default function CreateNotePage() {
-    const [state, action] = useActionState(createNote, initialState);
+    const [state, action, pending] = useActionState(createNote, initialState);
 
     return (
         <div>
@@ -37,7 +37,7 @@ export default function CreateNotePage() {
                 </div>
                 <div>
                     <button>取消</button>
-                    <button type='submit'>提交</button>
+                    <button disabled={pending} type='submit'>提交</button>
                 </div>
             </form>
 
